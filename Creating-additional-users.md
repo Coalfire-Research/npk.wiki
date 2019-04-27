@@ -3,7 +3,7 @@ NPK is designed for multi-tenancy, where multiple users can use the platform sim
 
 NPK uses AWS Cognito for managing user accounts and authentication, which makes adding a new user very easy. To add a new user, open the AWS Console and browse to the Cognito service. Make sure you're in the us-west-2 region, and click 'Manage User Pools'.
 
-![Image](/readme-content/cognitoUserPools.png)
+![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/cognitoUserPools.png)
 
 Select the 'NPK' user pool, select the 'Users and Groups' link in the sidebar, and click the 'Create User' button.
 
