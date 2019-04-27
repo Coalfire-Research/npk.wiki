@@ -6,11 +6,11 @@ NPK was built to be easy to install, but it still has a lot of moving parts that
 
 NPK supports using custom URLs for your deployment, which requires you to already have a functional route53 hosted zone. Here's the one used by the project, for reference:
 
-[]
+![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/hostedZone.png)
 
 Once this hosted zone is configured, we can populate npk-settings.json as follows:
 
-[]
+![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/hostedZoneSettings.png)
 
 Note how the hosted zone ID from route 53 is used as the 'route53Zone' value, and the custom URLs under 'dnsNames' are both beneath 'npkproject.io'.
 
@@ -30,7 +30,7 @@ NVidia publishes AMIs which are pre-built with OCL drivers needed by Hashcat. In
 
 By default, AWS is very restrictive about the number of GPU-powered instances you can run on new accounts. In order to use more than one instance for your campaigns, you'll need to request an increase to your limits. Click the following link to submit the increase request: https://console.aws.amazon.com/support/cases#/create?issueType=service-limit-increase&limitType=ec2-instances
 
-[]
+![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/limitIncreaseRequest.png)
 
 Once the limit has been raised, you'll be able to execute campaigns with the largest instance types (.16xlarge) and with more than one instance. You'll receive an email from AWS when the request has been processed.
 
@@ -62,7 +62,7 @@ Keep in mind that these durations are **estimates**. It's recommended that you a
 
 Immediately after a campaign starts, the cracking nodes will start posting results to the 'File Management' page.
 
-[]
+![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/fileManagement.png)
 
 'cracked-hashes' contains hashes where plaintext values were recovered.
 'debug.log' contains the detailed logging from the cracking node. If there are any errors with your hash file or campaign configuration which cause the node to fail, they will show up at the very bottom of this file.
