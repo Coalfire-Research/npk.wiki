@@ -7,7 +7,7 @@ NPK uses AWS Cognito for managing user accounts and authentication, which makes 
 
 Select the 'NPK' user pool, select the 'Users and Groups' link in the sidebar, and click the 'Create User' button.
 
-![Image](/readme-content/cognitoCreateUser.png)
+![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/cognitoCreateUser.png)
 
 In the 'Create User' dialog, do the following:
 1. Enter the email address for the new user as the 'Username'.
@@ -18,6 +18,6 @@ In the 'Create User' dialog, do the following:
 
 When finished, the 'Create user' dialog should look like this:
 
-![Image](/readme-content/cognitoCreateUserDialog.png)
+![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/cognitoCreateUserDialog.png)
 
 Then click 'Create user'. This will create the user in Cognito, and send the user and invitation matching the one you received when first provisioning NPK. Have the user follow the instructions to log in and set a new password, after which they'll be able to use NPK in its entirety.
