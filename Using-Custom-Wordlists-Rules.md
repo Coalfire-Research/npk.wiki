@@ -14,6 +14,7 @@ This will create the buckets you'll use to store your custom files, and will ove
 
 ```bash
 npk/terraform$ ./deploy.sh
+npk/terraform$ $(terraform output s3_static_site_sync_command)
 ```
 
 This will push the changes to your current deployment.
