@@ -86,7 +86,7 @@ This setting has no functional default value, and must be changed prior to deplo
 
 **Allowed Values:** An object with keys `www` and `api`, each representing an array with a single string value of the desired FQDN for the component. The FQDNs provided must be within the authoritative namespace of the Route53 Zone provided in **route53Zone**.
 
-## SAML SSO
+## Using SAML SSO
 NPK allows you to configure a SAML-based federated identity provider to allow SSO to the NPK UI. This allows users to log into NPK using an external federated identity provider. **NPK currently only supports SAML authentication for deployments which use custom DNS.**
 
 ### useSAML
