@@ -60,7 +60,7 @@ This setting specifies what geographic regions are permitted to access the NPK U
 
 **Default value:** ["US", "CA", "GB", "DE"]
 
-**Allowed Values:** Array of strings, each string being an [ISO 3166-1 alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+**Allowed Values:** Array of strings, each string being an [ISO 3166-1 alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2). If you wish to disable the restriction, you can put an empty array [] or remove the setting entirely.
 
 ## Using custom DNS names
 NPK allows you to specify custom DNS names for the deployment. This would allow your users to access NPK from, for example, `https://npk.<your.domain>`. If `useCustomDNS` is set to false, the remaining settings can be omitted.
