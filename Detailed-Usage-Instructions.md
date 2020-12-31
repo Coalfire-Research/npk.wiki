@@ -22,7 +22,7 @@ Note that when changing your password after first login, the password must be at
 
 ## Subscribe to NVidia AMIs
 
-NVidia publishes AMIs which are pre-built with OCL drivers needed by Hashcat. In order to use them, you must first subscribe to them. Click this link: https://aws.amazon.com/marketplace/server/procurement?productId=e6724620-3ffb-4cc9-9690-c310d8e794ef then click 'Continue to Subscribe'. You'll receive an email from AWS confirming your subscripion.
+NVidia publishes AMIs which are pre-built with OCL drivers needed by Hashcat. In order to use them, you must first subscribe to them. Click this link: https://aws.amazon.com/marketplace/server/procurement?productId=e6724620-3ffb-4cc9-9690-c310d8e794ef then click 'Continue to Subscribe'. You'll receive an email from AWS confirming your subscription.
 
 **NOTE: If you skip this step, your campaign cracking nodes will never start.**
 
@@ -32,7 +32,7 @@ By default, AWS is very restrictive about the number of GPU-powered instances yo
 
 ![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/limitIncreaseRequest.png)
 
-Once the limit has been raised, you'll be able to execute campaigns with the largest instance types (.16xlarge) and with more than one instance. You'll receive an email from AWS when the request has been processed.
+You'll receive an email from AWS when the request has been processed. Once the limit has been raised, you'll need to run `deploy.sh` from inside the Terraform folder to update your limits within NPK, after which you'll able to execute campaigns with the largest instance types (.16xlarge) and with more than one instance.
 
 # Creating Campaigns
 
