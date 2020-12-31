@@ -13,48 +13,6 @@ This setting has no functional default value, and must be changed prior to deplo
 
 **Allowed values** are any allowed AWS S3 bucket name. See more [here](https://docs.aws.amazon.com/AmazonS3/latest/dev/BucketRestrictions.html)
 
-### campaign_data_ttl
-This setting specifies the length of time that user-uploaded files and campaign results should persist in S3 before they are automatically deleted.
-
-**Default value:** 604800 **seconds** (7 days)
-
-**Allowed Values:** integer seconds. Values under 3600 will cause issues with campaigns.
-
-### campaign_max_price
-This setting specifies the 'hard limit' of cost for any given campaign run by NPK. The campaign builder will allow campaigns in excess of this to be created, but will terminate the instances when the total cost exceeds this value.
-
-**Default value:** 50 **dollars**
-
-**Allowed Values:** integer dollars.
-
-### georestrictions
-This setting specifies what geographic regions are permitted to access the NPK UI in a 'whitelist' behavior. Regions not specified here will receive an HTTP '403 Forbidden' error when attempting to access the UI.
-
-**Default value:** ["US", "CA", "GB", "DE"]
-
-**Allowed Values:** Array of strings, each string being an [ISO 3166-1 alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
-
-### useCustomDNS
-This setting specifies whether NPK will be deployed using custom DNS FQDNS for the API and UI components. Setting this to 'true' requires that **route53Zone** and **dnsNames** settings are also provided.
-
-**Default value:** false
-
-**Allowed Values:** boolean true or false, without quotes.
-
-### route53Zone
-This setting specifies the AWS Route53 Zone ID that NPK will use when creating DNS records.
-
-This setting has no functional default value, and must be changed prior to deployment.
-
-**Allowed Values:** A string of an active AWS Route53 Zone ID in the same AWS Account.
-
-### dnsNames
-This setting specifies the DNS FQDNs that will be associated with the NPK deployment. `www` will correspond to the NPK Console UI, and `api` will correspond to the API Gateway used by the multiple components within NPK.
-
-This setting has no functional default value, and must be changed prior to deployment.
-
-**Allowed Values:** An object with keys `www` and `api`, each representing an array with a single string value of the desired FQDN for the component. The FQDNs provided must be within the authoritative namespace of the Route53 Zone provided in **route53Zone**.
-
 ### awsProfile
 This setting specifies the named credential profile that both AWS CLI and Terraform will use when deploying NPK. It must match the profile name within ~/.aws/credentials exactly.
 
@@ -82,6 +40,54 @@ This setting is used for troubleshooting, and determines whether additional info
 **Default Value:** false
 
 **Allowed Values:** A boolean true or false, without quotes.
+
+### campaign_data_ttl
+This setting specifies the length of time that user-uploaded files and campaign results should persist in S3 before they are automatically deleted.
+
+**Default value:** 604800 **seconds** (7 days)
+
+**Allowed Values:** integer seconds. Values under 3600 will cause issues with campaigns.
+
+### campaign_max_price
+This setting specifies the 'hard limit' of cost for any given campaign run by NPK. The campaign builder will allow campaigns in excess of this to be created, but will terminate the instances when the total cost exceeds this value.
+
+**Default value:** 50 **dollars**
+
+**Allowed Values:** integer dollars.
+
+### georestrictions
+This setting specifies what geographic regions are permitted to access the NPK UI in a 'whitelist' behavior. Regions not specified here will receive an HTTP '403 Forbidden' error when attempting to access the UI.
+
+**Default value:** ["US", "CA", "GB", "DE"]
+
+**Allowed Values:** Array of strings, each string being an [ISO 3166-1 alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+
+## Using custom DNS names
+NPK allows you to specify custom DNS names for the deployment. This would allow your users to access NPK from, for example, `https://npk.<your.domain>`. If `useCustomDNS` is set to false, the remaining settings can be omitted.
+
+### useCustomDNS
+This setting specifies whether NPK will be deployed using custom DNS FQDNS for the API and UI components. Setting this to 'true' requires that **route53Zone** and **dnsNames** settings are also provided.
+
+**Default value:** false
+
+**Allowed Values:** boolean true or false, without quotes.
+
+### route53Zone
+This setting specifies the AWS Route53 Zone ID that NPK will use when creating DNS records.
+
+This setting has no functional default value, and must be changed prior to deployment.
+
+**Allowed Values:** A string of an active AWS Route53 Zone ID in the same AWS Account.
+
+### dnsNames
+This setting specifies the DNS FQDNs that will be associated with the NPK deployment. `www` will correspond to the NPK Console UI, and `api` will correspond to the API Gateway used by the multiple components within NPK.
+
+This setting has no functional default value, and must be changed prior to deployment.
+
+**Allowed Values:** An object with keys `www` and `api`, each representing an array with a single string value of the desired FQDN for the component. The FQDNs provided must be within the authoritative namespace of the Route53 Zone provided in **route53Zone**.
+
+## SAML SSO
+NPK allows you to configure a SAML-based federated identity provider to allow SSO to the NPK UI. This allows users to log into NPK using an external federated identity provider. **NPK currently only supports SAML authentication for deployments which use custom DNS.**
 
 ### useSAML
 This setting specifies whether NPK should itegrate with a SAML-based Federated identity provider. This allows users to log into NPK using credentials from an on-premise Active Directory, Okta, or similar SAML-supported authentication provider. Setting this to `true` also requires EITHER `sAMLMetadataUrl` or `sAMLMetadataFile` options to be set, but not both.
