@@ -22,13 +22,13 @@ Note that when changing your password after first login, the password must be at
 
 ## Subscribe to NVidia AMIs
 
-NVidia publishes AMIs which are pre-built with OCL drivers needed by Hashcat. In order to use them, you must first subscribe to them. Click this link: https://aws.amazon.com/marketplace/pp?sku=cjsrmewvppzcgw06k8yab9o6s then click 'Continue to Subscribe'. You'll receive an email from AWS confirming your subscripion.
+NVidia publishes AMIs which are pre-built with OCL drivers needed by Hashcat. In order to use them, you must first subscribe to them. Click this link: https://aws.amazon.com/marketplace/server/procurement?productId=e6724620-3ffb-4cc9-9690-c310d8e794ef then click 'Continue to Subscribe'. You'll receive an email from AWS confirming your subscripion.
 
 **NOTE: If you skip this step, your campaign cracking nodes will never start.**
 
 ## EC2 Spot Instance Limits
 
-By default, AWS is very restrictive about the number of GPU-powered instances you can run on new accounts. In order to use more than one instance for your campaigns, you'll need to request an increase to your limits. Click the following link to submit the increase request: https://console.aws.amazon.com/support/cases#/create?issueType=service-limit-increase&limitType=ec2-instances
+By default, AWS is very restrictive about the number of GPU-powered instances you can run on new accounts. NPK will check your current account limits during deployment, but in order to use more than one instance for your campaigns, you'll typically need to request an increase to your limits. Click the following link to submit the increase request: https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-ec2-spot-instances
 
 ![Image](https://github.com/Coalfire-Research/npk/raw/master/readme-content/limitIncreaseRequest.png)
 
